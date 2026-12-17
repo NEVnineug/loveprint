@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% set product = cat.name %}
+{% block main %}
+<section class="page-hero cat-hero">
+  <div class="wrap cat-hero-grid">
+    <div>
+      {{ m.breadcrumbs(crumbs, root, h1) }}
+      <p class="eyebrow">{{ m.icon('c-' ~ cat.icon, 'ic cat-ic') }}{{ cat['items']|length }} видів продукції</p>
+      <h1 class="h1">{{ h1 }}</h1>
+      <p class="ph-lead">{{ cat.tagline }}.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="{{ root }}order/" data-quote="{{ cat.name }}">Прорахувати вартість {{ m.icon('i-arrow') }}</a>
+        <a class="btn btn-secondary btn-lg" href="#items">Обрати вид</a>
+      </div>
+    </div>
+    <figure class="cat-hero-media crop">{{ img(cat.cover, cat.name, eager=True, sizes='(max-width: 900px) 100vw, 520px') }}</figure>
+  </div>
+</section>
+<section class="sec sec-tight" id="items">
+  <div class="wrap">
+    <div class="pgrid">{% for c in cards %}{{ m.product_card(c, root) }}{% endfor %}</div>
+  </div>
+</section>
+{% if body %}
+<section class="sec sec-paper">
+  <div class="wrap article-layout">
+    <article class="prose collapsible" data-collapsible>
+      <p class="eyebrow">Про {{ cat.short|lower }}</p>
+      {{ body }}
+    </article>
+    <aside class="side">
+      {% include 'order_card.html' %}
+    </aside>
+  </div>
+</section>
+{% endif %}
+{% if landings %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <h2 class="h4">Також шукають</h2>
+    <ul class="taglist">{% for l in landings %}<li><a href="{{ root }}{{ l.path }}">{{ l.name }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <h2 class="h4">Інші розділи каталогу</h2>
+    <ul class="catlinks">{% for o in others %}<li><a href="{{ root }}{{ o.path }}">{{ m.icon('c-' ~ o.icon, 'ic cat-ic') }}{{ o.name }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endblock %}

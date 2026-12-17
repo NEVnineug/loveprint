@@ -1,0 +1,128 @@
+{% macro icon(name, cls='ic') %}<svg class="{{ cls }}" aria-hidden="true"><use href="#{{ name }}"/></svg>{% endmacro %}
+
+{% macro lead_form(fid, root, product='', title='', compact=False, dark=False) %}
+<form class="lead-form{{ ' is-compact' if compact }}{{ ' on-dark' if dark }}" action="{{ root }}send.php" method="post" enctype="multipart/form-data" novalidate data-lead-form id="{{ fid }}">
+  <input type="hidden" name="page" value="">
+  <input type="hidden" name="product" value="{{ product }}" data-product-field>
+  <div class="hp" aria-hidden="true"><label>Не заповнюйте це поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="field-row">
+    <label class="field">
+      <span class="field-label">Ваше ім’я</span>
+      <input type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися">
+    </label>
+    <label class="field">
+      <span class="field-label">Телефон <b aria-hidden="true">*</b></span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+38 (0__) ___-__-__" required data-phone>
+      <span class="field-error" role="alert">Вкажіть номер телефону, щоб ми могли зв’язатися</span>
+    </label>
+  </div>
+  <fieldset class="field contact-pref">
+    <legend class="field-label">Де вам зручніше відповісти?</legend>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="contact" value="Viber" checked><span>{{ icon('i-viber') }}Viber</span></label>
+      <label class="chip"><input type="radio" name="contact" value="Telegram"><span>{{ icon('i-telegram') }}Telegram</span></label>
+      <label class="chip"><input type="radio" name="contact" value="Дзвінок"><span>{{ icon('i-phone') }}Дзвінок</span></label>
+      <label class="chip"><input type="radio" name="contact" value="Email"><span>{{ icon('i-mail') }}Email</span></label>
+    </div>
+  </fieldset>
+  <label class="field field-email" hidden>
+    <span class="field-label">Email</span>
+    <input type="email" name="email" autocomplete="email" placeholder="name@company.com">
+  </label>
+  <label class="field">
+    <span class="field-label">Що потрібно виготовити?</span>
+    <textarea name="message" rows="{{ 2 if compact else 3 }}" placeholder="Виріб, розмір, матеріал, тираж — наприклад: 500 сатинових бірок 2×6 см">{{ ('Цікавить: ' ~ product) if product }}</textarea>
+  </label>
+  {% if not compact %}
+  <label class="field file-drop" data-file-drop>
+    <input type="file" name="file" accept=".cdr,.tif,.tiff,.psd,.eps,.ai,.doc,.docx,.pdf,.txt,.gif,.jpg,.jpeg,.png,.zip,.rar">
+    <span class="file-drop-inner">{{ icon('i-upload') }}<span><b data-file-name>Прикріпити макет</b><small>cdr, ai, eps, pdf, psd, tiff, jpg, png, zip, rar · до 256 МБ</small></span></span>
+  </label>
+  {% endif %}
+  <button class="btn btn-primary btn-lg btn-block" type="submit"><span>Отримати прорахунок</span>{{ icon('i-arrow') }}</button>
+  <p class="form-note">Відповідаємо у робочий час пн–пт 09:00–18:00. Надсилаючи заявку, ви погоджуєтеся з <a href="{{ root }}privacy-policy/">політикою конфіденційності</a>.</p>
+  <div class="form-success" hidden tabindex="-1">
+    <span class="success-mark">{{ icon('i-check') }}</span>
+    <p class="h4">Дякуємо! Заявку отримано</p>
+    <p>Менеджер зв’яжеться з вами найближчим часом. Хочете швидше — напишіть нам напряму:</p>
+    <div class="msgr-row">
+      <a class="btn btn-viber" href="{{ SITE.viber }}">{{ icon('i-viber') }}Viber</a>
+      <a class="btn btn-telegram" href="{{ SITE.telegram }}" target="_blank" rel="noopener">{{ icon('i-telegram') }}Telegram</a>
+    </div>
+  </div>
+  <div class="form-fallback" hidden tabindex="-1">
+    <p class="h4">Залишився один крок</p>
+    <p>Не вдалося надіслати заявку автоматично. Надішліть її у зручний месенджер — текст уже підготовлено:</p>
+    <div class="msgr-row">
+      <a class="btn btn-viber" data-fb-viber href="#">{{ icon('i-viber') }}Надіслати у Viber</a>
+      <a class="btn btn-telegram" data-fb-tg href="{{ SITE.telegram }}" target="_blank" rel="noopener">{{ icon('i-telegram') }}Telegram</a>
+      <a class="btn btn-secondary" data-fb-mail href="#">{{ icon('i-mail') }}Email</a>
+    </div>
+    <button type="button" class="link-btn" data-fb-copy>Скопіювати текст заявки</button>
+  </div>
+</form>
+{% endmacro %}
+
+{% macro messengers(cls='') %}
+<div class="msgr-row {{ cls }}">
+  <a class="btn btn-viber" href="{{ SITE.viber }}" data-track="viber">{{ icon('i-viber') }}Viber</a>
+  <a class="btn btn-telegram" href="{{ SITE.telegram }}" target="_blank" rel="noopener" data-track="telegram">{{ icon('i-telegram') }}Telegram</a>
+  <a class="btn btn-ghost" href="tel:{{ SITE.phones[0].tel }}" data-track="phone">{{ icon('i-phone') }}{{ SITE.phones[0].label }}</a>
+</div>
+{% endmacro %}
+
+{% macro breadcrumbs(items, root, current) %}
+<nav class="crumbs" aria-label="Навігаційний ланцюжок">
+  <ol>
+    {% for name, p in items %}<li><a href="{{ root }}{{ p }}">{{ name }}</a></li>{% endfor %}
+    <li aria-current="page">{{ current }}</li>
+  </ol>
+</nav>
+{% endmacro %}
+
+{% macro product_card(c, root, eager=False) %}
+<a class="pcard" href="{{ root }}{{ c.path }}">
+  <span class="pcard-media">{{ c.img }}</span>
+  <span class="pcard-body">
+    <span class="pcard-title">{{ c.name }}</span>
+    {% if c.lead %}<span class="pcard-lead">{{ c.lead }}</span>{% endif %}
+    <span class="pcard-more">Детальніше {{ icon('i-arrow') }}</span>
+  </span>
+</a>
+{% endmacro %}
+
+{% macro section_head(num, eyebrow, title, lead='', cls='') %}
+<header class="sec-head {{ cls }}">
+  <p class="eyebrow"><span class="eyebrow-num">{{ num }}</span>{{ eyebrow }}</p>
+  <h2 class="h2">{{ title }}</h2>
+  {% if lead %}<p class="sec-lead">{{ lead }}</p>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro lead_section(root, product='', title='Прорахуємо вартість під ваш тираж', lead='') %}
+<section class="lead-sec" id="quote" aria-labelledby="quote-title">
+  <div class="wrap lead-grid">
+    <div class="lead-copy">
+      <p class="eyebrow on-dark"><span class="eyebrow-num">✦</span>Заявка</p>
+      <h2 class="h2" id="quote-title">{{ title }}</h2>
+      <p class="lead-text">{{ lead or 'Опишіть виріб і тираж — менеджер підбере матеріал і спосіб друку, прорахує вартість і доставку. Немає макета — допоможе наша дизайн-студія.' }}</p>
+      <ul class="ticks on-dark">
+        <li>{{ icon('i-check') }}Заявки з Viber/Telegram обробляємо першочергово</li>
+        <li>{{ icon('i-check') }}Для запуску в друк — передоплата 50%</li>
+        <li>{{ icon('i-check') }}Доставка Новою поштою по Україні та за кордон</li>
+      </ul>
+      <div class="lead-direct">
+        <p class="small muted-light">Або напишіть напряму</p>
+        <div class="msgr-row">
+          <a class="btn btn-viber" href="{{ SITE.viber }}">{{ icon('i-viber') }}Viber</a>
+          <a class="btn btn-telegram" href="{{ SITE.telegram }}" target="_blank" rel="noopener">{{ icon('i-telegram') }}Telegram</a>
+        </div>
+        <a class="lead-phone" href="tel:{{ SITE.phones[0].tel }}">{{ SITE.phones[0].label }}</a>
+      </div>
+    </div>
+    <div class="lead-card">
+      {{ lead_form('lf-main', root, product) }}
+    </div>
+  </div>
+</section>
+{% endmacro %}

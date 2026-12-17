@@ -1,0 +1,214 @@
+{% import 'macros.html' as m %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="theme-color" content="#FF4242">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LovePrint">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="{{ title }}">
+{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+<meta property="og:url" content="{{ canonical }}">
+{% if og_image %}<meta property="og:image" content="https://loveprint.com.ua/uk/assets/up/{{ og_image.rsplit('.',1)[0] }}.webp">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{ root }}assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/css/main.css?v=3">
+{% block head %}{% endblock %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "LocalBusiness", "name": "LovePrint", "description": "Друкарня: бірки, упаковка, етикетки та поліграфія",
+  "url": "https://loveprint.com.ua/uk/", "telephone": "+380937711946", "email": SITE.email, "logo": "https://loveprint.com.ua/uk/assets/img/logo.svg",
+  "foundingDate": "2010", "openingHours": "Mo-Fr 09:00-18:00",
+  "address": [{"@type": "PostalAddress", "addressLocality": "Київ", "streetAddress": "вул. Марганецька, 22", "addressCountry": "UA"},
+              {"@type": "PostalAddress", "addressLocality": "Харків", "streetAddress": "пр-т Гагаріна, 20", "addressCountry": "UA"}]
+} | tojson }}</script>
+{% if crumbs %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for name, p in crumbs %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ name|tojson }},"item":{{ ('https://loveprint.com.ua/uk/' ~ p)|tojson }}},{% endfor %}{"@type":"ListItem","position":{{ crumbs|length + 1 }},"name":{{ (h1 or name or title)|tojson }}}]}</script>{% endif %}
+{% block ld %}{% endblock %}
+</head>
+<body class="page-{{ page or 'inner' }}">
+{% include 'icons.html' %}
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p class="topbar-info">{{ m.icon('i-clock') }}<span>{{ SITE.hours }}</span><span class="sep" aria-hidden="true"></span>{{ m.icon('i-pin') }}<span>Київ · Харків · доставка по Україні та світу</span></p>
+    <div class="topbar-links">
+      <a href="mailto:{{ SITE.email }}">{{ m.icon('i-mail') }}{{ SITE.email }}</a>
+      <a href="{{ SITE.viber }}" class="tb-viber">{{ m.icon('i-viber') }}Viber</a>
+      <a href="{{ SITE.telegram }}" target="_blank" rel="noopener" class="tb-tg">{{ m.icon('i-telegram') }}Telegram</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="wrap header-in">
+    <a class="logo" href="{{ root or './' }}" aria-label="LovePrint — на головну"><img src="{{ root }}assets/img/logo.svg" alt="LovePrint" width="186" height="63"></a>
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <a href="{{ root }}catalog/" class="nav-link" aria-haspopup="true" aria-expanded="false" data-mega-toggle>Каталог {{ m.icon('i-chev', 'ic chev') }}</a>
+          <div class="mega" data-mega>
+            <div class="wrap mega-in">
+              <div class="mega-grid">
+                {% for c in NAV %}
+                <div class="mega-col">
+                  <a class="mega-cat" href="{{ root }}{{ c.path }}">{{ m.icon('c-' ~ c.icon, 'ic cat-ic') }}<span>{{ c.name }}</span></a>
+                  <ul>
+                    {% for it in c['items'][:5] %}<li><a href="{{ root }}{{ it.path }}">{{ it.name }}</a></li>{% endfor %}
+                    {% if c['items']|length > 5 %}<li><a class="mega-more" href="{{ root }}{{ c.path }}">Усі {{ c['items']|length }} →</a></li>{% endif %}
+                  </ul>
+                </div>
+                {% endfor %}
+              </div>
+              <aside class="mega-aside">
+                <p class="eyebrow">Не знайшли потрібне?</p>
+                <p class="mega-aside-t">Виготовимо під ваш розмір і задачу</p>
+                <a class="btn btn-primary" href="{{ root }}order/" data-quote="">Прорахувати замовлення</a>
+                <a class="btn btn-ghost" href="{{ root }}catalog/">Весь каталог {{ m.icon('i-arrow') }}</a>
+              </aside>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link{{ ' is-active' if path == 'promo/' }}" href="{{ root }}promo/">Акції</a></li>
+        <li><a class="nav-link{{ ' is-active' if path == 'design-studio/' }}" href="{{ root }}design-studio/">Дизайн-студія</a></li>
+        <li><a class="nav-link{{ ' is-active' if path == 'delivery/' }}" href="{{ root }}delivery/">Доставка й оплата</a></li>
+        <li class="has-drop">
+          <button class="nav-link" type="button" aria-expanded="false" data-drop-toggle>Про нас {{ m.icon('i-chev', 'ic chev') }}</button>
+          <ul class="drop">
+            <li><a href="{{ root }}mission/">Про компанію</a></li>
+            <li><a href="{{ root }}testimonials/">Відгуки</a></li>
+            <li><a href="{{ root }}photogallery/">Фотогалерея робіт</a></li>
+            <li><a href="{{ root }}partnership/">Партнерство</a></li>
+            <li><a href="{{ root }}art-requirements/">Вимоги до макетів</a></li>
+            <li><a href="{{ root }}news/">Блог</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link{{ ' is-active' if path == 'contacts/' }}" href="{{ root }}contacts/">Контакти</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ SITE.phones[0].tel }}"><small>Viber · Telegram</small>{{ SITE.phones[0].label }}</a>
+      <a class="btn btn-primary btn-sm header-cta" href="{{ root }}order/" data-quote="">Прорахувати</a>
+      <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="drawer" data-burger>{{ m.icon('i-menu') }}</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer-head">
+      <img src="{{ root }}assets/img/logo.svg" alt="LovePrint" width="140" height="47">
+      <button class="icon-btn" type="button" aria-label="Закрити меню" data-drawer-close>{{ m.icon('i-close') }}</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Мобільне меню">
+      <details class="acc" open>
+        <summary>Каталог {{ m.icon('i-chev', 'ic chev') }}</summary>
+        <ul class="drawer-cats">
+          {% for c in NAV %}<li><a href="{{ root }}{{ c.path }}">{{ m.icon('c-' ~ c.icon, 'ic cat-ic') }}{{ c.name }}</a></li>{% endfor %}
+          <li><a href="{{ root }}catalog/"><b>Весь каталог →</b></a></li>
+        </ul>
+      </details>
+      <a href="{{ root }}promo/">Акції</a>
+      <a href="{{ root }}design-studio/">Дизайн-студія</a>
+      <a href="{{ root }}delivery/">Доставка й оплата</a>
+      <a href="{{ root }}testimonials/">Відгуки</a>
+      <a href="{{ root }}photogallery/">Фотогалерея</a>
+      <a href="{{ root }}mission/">Про компанію</a>
+      <a href="{{ root }}news/">Блог</a>
+      <a href="{{ root }}contacts/">Контакти</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-primary btn-block" href="{{ root }}order/" data-quote="">Прорахувати замовлення</a>
+      {{ m.messengers('drawer-msgr') }}
+      <p class="small muted">{{ SITE.hours }} · {{ SITE.email }}</p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+{% block leadsec %}{{ m.lead_section(root, product or '') }}{% endblock %}
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="{{ root }}assets/img/logo-light.svg" alt="LovePrint" width="186" height="63" loading="lazy">
+        <p>Друкарня повного циклу з 2010 року: бірки, упаковка, етикетки та поліграфія для брендів. Власне виробництво, дизайн-студія, доставка по Україні та світу.</p>
+        <div class="colorbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Каталог</p>
+        <ul>{% for c in NAV %}<li><a href="{{ root }}{{ c.path }}">{{ c.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Клієнтам</p>
+        <ul>
+          <li><a href="{{ root }}promo/">Акції</a></li>
+          <li><a href="{{ root }}design-studio/">Дизайн-студія</a></li>
+          <li><a href="{{ root }}delivery/">Доставка й оплата</a></li>
+          <li><a href="{{ root }}art-requirements/">Вимоги до макетів</a></li>
+          <li><a href="{{ root }}partnership/">Партнерство</a></li>
+          <li><a href="{{ root }}testimonials/">Відгуки</a></li>
+          <li><a href="{{ root }}photogallery/">Фотогалерея</a></li>
+          <li><a href="{{ root }}mission/">Про компанію</a></li>
+          <li><a href="{{ root }}news/">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contacts">
+        <p class="footer-h">Контакти</p>
+        {% for ph in SITE.phones %}<a class="footer-phone" href="tel:{{ ph.tel }}">{{ ph.label }}<small>{{ ph.note }}</small></a>{% endfor %}
+        <a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>
+        <p>{{ SITE.hours }}<br><span class="muted-light">{{ SITE.hours_note }}</span></p>
+        {% for a in SITE.addresses %}<p class="addr">{{ m.icon('i-pin') }} м. {{ a.city }}, {{ a.street }}</p>{% endfor %}
+        <p class="muted-light small">Зустріч в офісі — за попереднім записом</p>
+        <div class="msgr-row">
+          <a class="btn btn-viber btn-sm" href="{{ SITE.viber }}">{{ m.icon('i-viber') }}Viber</a>
+          <a class="btn btn-telegram btn-sm" href="{{ SITE.telegram }}" target="_blank" rel="noopener">{{ m.icon('i-telegram') }}Telegram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2010–{{ YEAR }} LovePrint. Усі права захищені.</p>
+      <p><a href="{{ root }}privacy-policy/">Політика конфіденційності</a> · <a href="{{ root }}sitemap/">Карта сайту</a></p>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Швидкий зв’язок">
+  <a href="tel:{{ SITE.phones[0].tel }}">{{ m.icon('i-phone') }}<span>Дзвінок</span></a>
+  <a href="{{ SITE.viber }}" class="mbar-viber">{{ m.icon('i-viber') }}<span>Viber</span></a>
+  <a href="{{ SITE.telegram }}" target="_blank" rel="noopener" class="mbar-tg">{{ m.icon('i-telegram') }}<span>Telegram</span></a>
+  <a href="{{ root }}order/" class="mbar-cta" data-quote="{{ product or '' }}"><span>Прорахувати</span></a>
+</nav>
+
+<div class="modal" data-modal hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="icon-btn modal-x" type="button" aria-label="Закрити" data-modal-close>{{ m.icon('i-close') }}</button>
+    <p class="eyebrow"><span class="eyebrow-num">✦</span>Прорахунок вартості</p>
+    <p class="h3" id="modal-title">Розрахуємо ціну <span data-modal-product></span></p>
+    <p class="modal-sub">Залиште телефон і кілька слів про замовлення — менеджер зв’яжеться з вами в робочий час.</p>
+    {{ m.lead_form('lf-modal', root, '', compact=True) }}
+  </div>
+</div>
+
+<div class="lightbox" data-lightbox hidden>
+  <button class="icon-btn lb-x" type="button" aria-label="Закрити" data-lb-close>{{ m.icon('i-close') }}</button>
+  <button class="icon-btn lb-prev" type="button" aria-label="Попереднє фото" data-lb-prev>{{ m.icon('i-arrow') }}</button>
+  <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <button class="icon-btn lb-next" type="button" aria-label="Наступне фото" data-lb-next>{{ m.icon('i-arrow') }}</button>
+</div>
+
+<script src="{{ root }}assets/js/main.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% set product = 'Дизайн-студія' %}
+{% block main %}
+<section class="page-hero ds-hero">
+  <div class="wrap cat-hero-grid">
+    <div>
+      {{ m.breadcrumbs(crumbs, root, h1) }}
+      <p class="eyebrow">Макети · логотипи · упаковка · неймінг</p>
+      <h1 class="h1">Дизайн, який хочеться купити</h1>
+      <p class="ph-lead">У переповненому світі важливо, щоб упаковка, етикетка чи листівка була максимально інформативною, читабельною і «смачною». Дизайнери LovePrint з багаторічним досвідом створять для вас ідеальний макет — і одразу передадуть його у друк.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="{{ root }}order/" data-quote="Дизайн-студія">Замовити дизайн {{ m.icon('i-arrow') }}</a>
+        <a class="btn btn-secondary btn-lg" href="#prices">Ціни на дизайн</a>
+      </div>
+    </div>
+    <div class="ds-collage">
+      {% for k in works[:4] %}<figure class="crop">{{ img(k, 'Робота дизайн-студії LovePrint', eager=loop.first, sizes='(max-width: 900px) 50vw, 260px') }}</figure>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {{ m.section_head('01', 'Результат', 'Яким буде ваш макет', '') }}
+    <ul class="qualities">
+      {% for q in ['Лаконічним','Простим','Яскравим','Соковитим','Читабельним','Привабливим','Помітним серед інших'] %}<li class="reveal">{{ q }}</li>{% endfor %}
+    </ul>
+    <p class="big-quote">Головна мета — ваш продукт захочуть купити, вашою послугою захочуть скористатися.</p>
+  </div>
+</section>
+<section class="sec sec-paper" id="prices">
+  <div class="wrap price-grid">
+    <div class="price-intro">
+      {{ m.section_head('02', 'Ціни', 'Вартість робіт з розробки макетів', 'Фінальна ціна залежить від складності задачі — назвемо її до старту роботи.') }}
+      <a class="btn btn-primary" href="{{ root }}order/" data-quote="Дизайн-студія">Обговорити задачу</a>
+    </div>
+    <ol class="pricelist">
+      {% for n, p in SD.DESIGN_PRICES %}
+      <li><span class="pl-row"><span class="pl-name">{{ n }}</span><span class="pl-dots" aria-hidden="true"></span><span class="pl-price">{{ p }}</span></span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">Неймінг і дизайн упаковки</p>
+      {{ body }}
+    </article>
+    <aside class="side">{% include 'order_card.html' %}</aside>
+  </div>
+</section>
+{% endblock %}

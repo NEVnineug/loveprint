@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Листи подяки від компаній, які друкують у LovePrint. Натисніть на лист, щоб переглянути оригінал.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap">
+    <div class="tm-grid">
+      {% for t in SD.TESTIMONIALS %}
+      <figure class="tm-card reveal">
+        <div class="tm-head">
+          {% if t.img %}<a class="tm-letter lb" href="{{ root }}assets/up/{{ t.img.rsplit('.',1)[0] }}.webp" data-lb aria-label="Відкрити лист подяки {{ t.company }}">{{ img(t.img, 'Лист подяки від ' ~ t.company, sizes='160px', small_only=True) }}</a>{% endif %}
+          <figcaption>{{ t.company }}{% if t.img %}<small>Лист подяки — натисніть, щоб відкрити</small>{% endif %}</figcaption>
+        </div>
+        <blockquote>{{ t.text }}</blockquote>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {{ m.section_head('', 'Клієнти', 'Ми любимо своїх клієнтів', 'Компанії, для яких ми друкували.') }}
+    <div class="logo-grid">{% for k in clients %}<span>{{ img(k, 'Логотип клієнта LovePrint', small_only=True, cls='client-logo') }}</span>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% set h1 = name %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap narrow-wrap">
+    {{ m.breadcrumbs(crumbs, root, name) }}
+    {% if date %}<p class="eyebrow">{{ date }}</p>{% endif %}
+    <h1 class="h1 h1-article">{{ name }}</h1>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap article-layout">
+    <article class="prose"{{ ' lang="ru"'|safe if is_ru }}>{{ body }}</article>
+    <aside class="side">{% include 'order_card.html' %}</aside>
+  </div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head-row"><h2 class="h3">Читайте також</h2><a class="link-arrow" href="{{ root }}news/">Усі статті {{ m.icon('i-arrow') }}</a></div>
+    <div class="post-grid">
+      {% for a in related %}
+      <a class="post-card" href="{{ root }}{{ a.path }}"><span class="post-media">{{ a.img }}</span><span class="post-date">{{ a.date }}</span><span class="post-title">{{ a.name }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

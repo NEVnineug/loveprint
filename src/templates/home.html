@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% block ld %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in SD.FAQ %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{{ ',' if not loop.last }}{% endfor %}]}</script>{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Друкарня LovePrint · з 2010 року · Київ і Харків</p>
+      <h1 class="h1">Бірки, упаковка та&nbsp;поліграфія <span class="hl">для вашого бренду</span></h1>
+      <p class="hero-lead">Виготовляємо на власному виробництві бірки й етикетки, коробки, пакети та рекламну поліграфію з вашим логотипом — від макета до доставки по Україні та світу.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="{{ root }}order/" data-quote="">Прорахувати вартість {{ m.icon('i-arrow') }}</a>
+        <a class="btn btn-secondary btn-lg" href="{{ root }}catalog/">Дивитись каталог</a>
+      </div>
+      <p class="hero-msgr">Швидше в месенджері:
+        <a href="{{ SITE.viber }}" class="link-viber">{{ m.icon('i-viber') }}Viber</a>
+        <a href="{{ SITE.telegram }}" target="_blank" rel="noopener" class="link-tg">{{ m.icon('i-telegram') }}Telegram</a>
+        <span class="muted">— такі заявки обробляємо першочергово</span>
+      </p>
+    </div>
+    <div class="hero-visual" aria-hidden="false">
+      <figure class="hv hv-1 crop">{{ img('2023/04/IMG_3880.jpeg', 'Чорні жакардові бірки з логотипом бренду одягу', eager=True, sizes='(max-width: 900px) 60vw, 360px') }}</figure>
+      <figure class="hv hv-2 crop">{{ img('2023/05/IMG_8560.jpeg', 'Рожевий паперовий пакет з логотипом', eager=True, sizes='(max-width: 900px) 45vw, 280px') }}</figure>
+      <figure class="hv hv-3 crop">{{ img('2023/04/photo_2023-04-18_01-48-03.jpg', 'Текстильна бірка SASH', sizes='(max-width: 900px) 45vw, 260px') }}</figure>
+      <a class="hero-sticker" href="{{ root }}catalog/labels/textile-etiketki/">
+        <span class="hs-top">{{ m.icon('i-gift') }}Акція</span>
+        <span class="hs-big">+100 бірок</span>
+        <span class="hs-sub">у подарунок до 100 пришивних</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="facts">
+      {% for f in SD.HERO_FACTS %}<li><b>{{ f.k }}</b><span>{{ f.v }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="catalog" aria-labelledby="cat-h">
+  <div class="wrap">
+    <div class="sec-head-row">
+      {{ m.section_head('01', 'Каталог', 'Що ми виготовляємо', 'Десять напрямів — від бірок для одягу до зовнішньої реклами. Оберіть свій або просто опишіть задачу.') }}
+      <a class="btn btn-ghost" href="{{ root }}catalog/">Весь каталог {{ m.icon('i-arrow') }}</a>
+    </div>
+    <div class="bento">
+      {% for c in cats[:3] %}
+      <a class="bento-big bb-{{ loop.index }} reveal" href="{{ root }}{{ c.path }}">
+        <span class="bento-media">{{ c.img }}</span>
+        <span class="bento-body">
+          <span class="bento-count">{{ c.items_n }} видів</span>
+          <span class="bento-title">{{ c.name }}</span>
+          <span class="bento-tag">{{ c.tagline }}</span>
+          <span class="bento-go" aria-hidden="true">{{ m.icon('i-arrow') }}</span>
+        </span>
+      </a>
+      {% endfor %}
+      {% for c in cats[3:] %}
+      <a class="bento-sm reveal" href="{{ root }}{{ c.path }}">
+        {{ m.icon('c-' ~ c.icon, 'ic cat-ic') }}
+        <span class="bento-sm-t">{{ c.name }}</span>
+        <span class="bento-sm-d">{{ c.tagline }}</span>
+        <span class="bento-sm-n">{{ c.items_n }} видів →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="promo-band" aria-labelledby="promo-h">
+  <div class="wrap">
+    <div class="promo-head">
+      <h2 class="h3" id="promo-h">{{ m.icon('i-gift') }} Діючі акції</h2>
+      <a class="link-arrow" href="{{ root }}promo/">Усі акції {{ m.icon('i-arrow') }}</a>
+    </div>
+    <div class="promo-scroll" tabindex="0" aria-label="Акції">
+      {% for p in SD.PROMOS %}
+      <article class="promo-card">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+        {% if p.code %}<p class="promo-code">Промокод у коментарі до замовлення: <button type="button" class="code" data-copy="{{ p.code }}" title="Скопіювати">{{ p.code }}</button></p>{% endif %}
+        <a class="link-arrow" href="{{ root }}{{ p.href }}">Детальніше {{ m.icon('i-arrow') }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sc-h">
+  <div class="wrap">
+    {{ m.section_head('02', 'Рішення', 'Під вашу задачу', 'Розкажіть, що у вас за бізнес, — і ми підкажемо, з чого почати.') }}
+    <div class="scen" data-tabs>
+      <div class="scen-tabs" role="tablist" aria-label="Тип бізнесу">
+        {% for s in SD.SCENARIOS %}
+        <button class="scen-tab" role="tab" id="sct-{{ loop.index }}" aria-controls="scp-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}"><span class="scen-n">0{{ loop.index }}</span>{{ s.title }}</button>
+        {% endfor %}
+      </div>
+      {% for s in SD.SCENARIOS %}
+      <div class="scen-panel" role="tabpanel" id="scp-{{ loop.index }}" aria-labelledby="sct-{{ loop.index }}" {{ 'hidden' if not loop.first }}>
+        <figure class="scen-media crop">{{ img(s.img, s.title, sizes='(max-width: 900px) 100vw, 480px') }}</figure>
+        <div class="scen-body">
+          <h3 class="h3">{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+          <ul class="scen-links">
+            {% for name, href in s.links %}<li><a href="{{ root }}{{ href }}">{{ name }} {{ m.icon('i-arrow') }}</a></li>{% endfor %}
+          </ul>
+          <a class="btn btn-primary" href="{{ root }}order/" data-quote="{{ s.title }}">Обговорити задачу</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-paper" aria-labelledby="pr-h">
+  <div class="wrap price-grid">
+    <div class="price-intro">
+      {{ m.section_head('03', 'Ціни', 'Ціни-орієнтири', 'Реальні ціни з нашого прайсу, щоб ви одразу розуміли порядок сум. Точна вартість залежить від розміру, матеріалу й тиражу — прорахуємо під вашу задачу.') }}
+      <a class="btn btn-primary" href="{{ root }}order/" data-quote="">Прорахувати моє замовлення</a>
+      <p class="small muted">Ціни взято зі сторінок каталогу; оновлені умови уточнюйте в менеджера.</p>
+    </div>
+    <ol class="pricelist">
+      {% for p in SD.PRICES %}
+      <li class="reveal">
+        <a href="{{ root }}{{ p.src }}">
+          <span class="pl-name">{{ p.name }}<small>{{ p.spec }}</small></span>
+          <span class="pl-dots" aria-hidden="true"></span>
+          <span class="pl-price"><small>від</small> {{ p.price }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="st-h">
+  <div class="wrap">
+    {{ m.section_head('04', 'Процес', 'Як проходить замовлення', 'П’ять кроків від повідомлення до готового тиражу у вас на складі.') }}
+    <ol class="steps">
+      {% for s in SD.STEPS %}
+      <li class="step reveal"><span class="step-n">{{ loop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="design-band" aria-labelledby="ds-h">
+  <div class="wrap ds-grid">
+    <div class="ds-copy">
+      <p class="eyebrow on-dark"><span class="eyebrow-num">05</span>Дизайн-студія</p>
+      <h2 class="h2" id="ds-h">Немає макета? Зробимо його&nbsp;самі</h2>
+      <p>Дизайнери LovePrint з багаторічним досвідом створять макет, логотип, фірмовий стиль чи упаковку — лаконічно, яскраво й читабельно, щоб ваш продукт захотіли купити.</p>
+      <ul class="ds-prices">
+        <li><span>Візитка</span><b>від 200 грн</b></li>
+        <li><span>Розробка логотипу</span><b>від 800 грн</b></li>
+        <li><span>Дизайн упаковки</span><b>від 800 грн</b></li>
+        <li><span>Фірмовий стиль</span><b>від 1500 грн</b></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ root }}order/" data-quote="Дизайн-студія">Замовити дизайн</a>
+        <a class="btn btn-ghost-light" href="{{ root }}design-studio/">Усі послуги й ціни {{ m.icon('i-arrow') }}</a>
+      </div>
+    </div>
+    <div class="ds-works">
+      {% for k in ['2023/04/IMG_8708.jpeg','2023/05/IMG_3913.jpeg','2023/04/IMG_4008.jpeg','2023/05/MG_6120.jpg'] %}
+      <figure class="crop light">{{ img(k, 'Робота LovePrint', sizes='(max-width: 900px) 50vw, 260px') }}</figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tm-h">
+  <div class="wrap">
+    <div class="sec-head-row">
+      {{ m.section_head('06', 'Відгуки', 'Нам дякують компанії', 'Листи подяки від клієнтів, з якими ми працюємо роками.') }}
+      <a class="btn btn-ghost" href="{{ root }}testimonials/">Усі відгуки {{ m.icon('i-arrow') }}</a>
+    </div>
+    <div class="tm-scroll" tabindex="0" aria-label="Відгуки клієнтів">
+      {% for t in SD.TESTIMONIALS %}
+      <figure class="tm-card reveal">
+        <div class="tm-head">
+          {% if t.img %}<a class="tm-letter lb" href="{{ root }}assets/up/{{ t.img.rsplit('.',1)[0] }}.webp" data-lb aria-label="Відкрити лист подяки {{ t.company }}">{{ img(t.img, 'Лист подяки від ' ~ t.company, sizes='120px', small_only=True) }}</a>{% endif %}
+          <figcaption>{{ t.company }}{% if t.img %}<small>Лист подяки — натисніть, щоб відкрити</small>{% endif %}</figcaption>
+        </div>
+        <blockquote>{{ t.text }}</blockquote>
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="clients" aria-label="Наші клієнти">
+      <p class="clients-t">Ми любимо своїх клієнтів</p>
+      <div class="marquee"><div class="marquee-track">
+        {% for k in clients %}{{ img(k, 'Логотип клієнта', small_only=True, cls='client-logo') }}{% endfor %}
+        {% for k in clients %}<span aria-hidden="true">{{ img(k, '', small_only=True, cls='client-logo') }}</span>{% endfor %}
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-paper" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div>
+      {{ m.section_head('07', 'Питання', 'Часті питання', 'Не знайшли відповіді? Напишіть нам — відповімо в робочий час.') }}
+      {{ m.messengers() }}
+    </div>
+    <div class="faq">
+      {% for q, a in SD.FAQ %}
+      <details class="faq-item"{{ ' open' if loop.first }}>
+        <summary>{{ q }}<span class="faq-ic" aria-hidden="true">{{ m.icon('i-plus') }}</span></summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="bl-h">
+  <div class="wrap">
+    <div class="sec-head-row">
+      {{ m.section_head('08', 'Блог', 'Корисне про друк', '') }}
+      <a class="btn btn-ghost" href="{{ root }}news/">Усі статті {{ m.icon('i-arrow') }}</a>
+    </div>
+    <div class="post-grid">
+      {% for a in news %}
+      <a class="post-card reveal" href="{{ root }}{{ a.path }}">
+        <span class="post-media">{{ a.img }}</span>
+        <span class="post-date">{{ a.date }}</span>
+        <span class="post-title">{{ a.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

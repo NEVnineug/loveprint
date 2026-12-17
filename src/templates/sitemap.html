@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact"><div class="wrap">{{ m.breadcrumbs(crumbs, root, h1) }}<h1 class="h1">{{ h1 }}</h1></div></section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap smap">
+    <div>
+      <h2 class="h4">Основні сторінки</h2>
+      <ul>
+        <li><a href="{{ root or './' }}">Головна</a></li><li><a href="{{ root }}catalog/">Каталог</a></li><li><a href="{{ root }}promo/">Акції</a></li>
+        <li><a href="{{ root }}design-studio/">Дизайн-студія</a></li><li><a href="{{ root }}delivery/">Доставка й оплата</a></li>
+        <li><a href="{{ root }}contacts/">Контакти</a></li><li><a href="{{ root }}mission/">Про компанію</a></li><li><a href="{{ root }}testimonials/">Відгуки</a></li>
+        <li><a href="{{ root }}photogallery/">Фотогалерея</a></li><li><a href="{{ root }}partnership/">Партнерство</a></li><li><a href="{{ root }}art-requirements/">Вимоги до макетів</a></li>
+        <li><a href="{{ root }}order/">Заявка на прорахунок</a></li><li><a href="{{ root }}news/">Блог</a></li><li><a href="{{ root }}privacy-policy/">Політика конфіденційності</a></li>
+      </ul>
+      <h2 class="h4">Тематичні сторінки</h2>
+      <ul>{% for n, p in landings %}<li><a href="{{ root }}{{ p }}">{{ n }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      {% for c in NAV %}
+      <h2 class="h4"><a href="{{ root }}{{ c.path }}">{{ c.name }}</a></h2>
+      <ul>{% for it in c['items'] %}<li><a href="{{ root }}{{ it.path }}">{{ it.name }}</a></li>{% endfor %}</ul>
+      {% endfor %}
+    </div>
+    <div>
+      <h2 class="h4">Блог</h2>
+      <ul class="smap-news">{% for n, p in news %}<li><a href="{{ root }}{{ p }}">{{ n }}</a></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

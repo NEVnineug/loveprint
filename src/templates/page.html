@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1 class="h1">{{ h1 }}</h1>
+    {% if lead %}<p class="ph-lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap article-layout{{ ' narrow' if narrow }}">
+    <article class="prose">{{ body }}</article>
+    {% if not narrow %}<aside class="side">{% include 'order_card.html' %}</aside>{% endif %}
+  </div>
+</section>
+{% endblock %}
