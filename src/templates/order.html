@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Заповніть форму — менеджер прорахує вартість, терміни й доставку та зв’яжеться з вами в зручному месенджері.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap order-grid">
+    <div class="lead-card on-paper">{{ m.lead_form('lf-order', root) }}</div>
+    <aside class="order-aside">
+      <h2 class="h4">Що вказати в заявці</h2>
+      <ul class="ticks">
+        <li>{{ m.icon('i-check') }}Виріб: бірки, коробка, пакет, етикетка…</li>
+        <li>{{ m.icon('i-check') }}Розмір і матеріал (якщо знаєте)</li>
+        <li>{{ m.icon('i-check') }}Тираж — кількість штук</li>
+        <li>{{ m.icon('i-check') }}Макет або логотип, якщо є</li>
+      </ul>
+      <p class="small muted">Не впевнені з матеріалом — просто опишіть задачу, ми підкажемо. Вимоги до файлів — на сторінці <a href="{{ root }}art-requirements/">«Вимоги до макетів»</a>.</p>
+      <hr>
+      <h2 class="h4">Швидше в месенджері</h2>
+      <p class="small">Заявки з Viber і Telegram обробляємо першочергово.</p>
+      {{ m.messengers('stack') }}
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block leadsec %}{% endblock %}

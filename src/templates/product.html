@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% set product = name %}
+{% block main %}
+<section class="page-hero prod-hero">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, name) }}
+    <div class="prod-grid">
+      <div class="prod-gallery" data-pgallery>
+        {% if gallery %}
+        <a class="pg-main crop lb" href="{{ root }}assets/up/{{ gallery[0].rsplit('.',1)[0] }}.webp" data-lb data-pg-main>{{ img(gallery[0], name, eager=True, sizes='(max-width: 900px) 100vw, 560px') }}</a>
+        {% if gallery|length > 1 %}
+        <div class="pg-thumbs">
+          {% for k in gallery %}<a class="pg-thumb{{ ' is-active' if loop.first }} lb" href="{{ root }}assets/up/{{ k.rsplit('.',1)[0] }}.webp" data-lb data-pg-thumb aria-label="Фото {{ loop.index }}">{{ img(k, name ~ ' — фото ' ~ loop.index, small_only=True) }}</a>{% endfor %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="pg-empty crop">{{ m.icon('c-' ~ cat.icon, 'ic cat-ic xl') }}</div>
+        {% endif %}
+      </div>
+      <div class="prod-info">
+        <a class="eyebrow eyebrow-link" href="{{ root }}{{ cat.path }}">{{ m.icon('c-' ~ cat.icon, 'ic cat-ic') }}{{ cat.name }}</a>
+        <h1 class="h1 h1-prod">{{ name }}</h1>
+        <p class="ph-lead">{{ lead }}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="{{ root }}order/" data-quote="{{ name }}">Прорахувати вартість {{ m.icon('i-arrow') }}</a>
+          <a class="btn btn-viber btn-lg" href="{{ SITE.viber }}">{{ m.icon('i-viber') }}Viber</a>
+        </div>
+        <ul class="ticks">
+          <li>{{ m.icon('i-check') }}Виготовлення з вашим логотипом і під ваш розмір</li>
+          <li>{{ m.icon('i-check') }}Немає макета — розробить наша дизайн-студія</li>
+          <li>{{ m.icon('i-check') }}Передоплата 50%, доставка Новою поштою по Україні та світу</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-paper">
+  <div class="wrap article-layout{{ ' has-toc' if toc }}">
+    <article class="prose"{{ ' lang="ru"'|safe if is_ru }}>
+      {% if toc %}
+      <nav class="toc" aria-label="Зміст сторінки">
+        <p class="toc-t">Зміст</p>
+        <ol>{% for id, t in toc %}<li><a href="#{{ id }}">{{ t }}</a></li>{% endfor %}</ol>
+      </nav>
+      {% endif %}
+      {{ body }}
+      <div class="prose-cta">
+        <p class="h4">Потрібно {{ name|lower }}?</p>
+        <p>Напишіть розмір і тираж — прорахуємо вартість і терміни.</p>
+        <a class="btn btn-primary" href="{{ root }}order/" data-quote="{{ name }}">Отримати прорахунок</a>
+      </div>
+    </article>
+    <aside class="side">
+      {% include 'order_card.html' %}
+    </aside>
+  </div>
+</section>
+
+{% if siblings %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <h2 class="h3">Також у розділі «{{ cat.name }}»</h2>
+      <a class="link-arrow" href="{{ root }}{{ cat.path }}">Усі {{ cat['items']|length }} {{ m.icon('i-arrow') }}</a>
+    </div>
+    <div class="pgrid pgrid-4">{% for c in siblings %}{{ m.product_card(c, root) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

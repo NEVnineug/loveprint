@@ -1,0 +1,15 @@
+<div class="order-card">
+  <p class="oc-t">Прорахуємо вартість</p>
+  <p class="oc-d">Опишіть розмір, матеріал і тираж — менеджер підбере оптимальний варіант.</p>
+  <a class="btn btn-primary btn-block" href="{{ root }}order/" data-quote="{{ product or name or '' }}">Отримати прорахунок</a>
+  <div class="oc-msgr">
+    <a class="btn btn-viber btn-block" href="{{ SITE.viber }}">{{ m.icon('i-viber') }}Написати у Viber</a>
+    <a class="btn btn-telegram btn-block" href="{{ SITE.telegram }}" target="_blank" rel="noopener">{{ m.icon('i-telegram') }}Написати в Telegram</a>
+  </div>
+  <a class="oc-phone" href="tel:{{ SITE.phones[0].tel }}">{{ m.icon('i-phone') }}{{ SITE.phones[0].label }}</a>
+  <ul class="oc-list">
+    <li>{{ m.icon('i-card') }}Передоплата 50% для запуску</li>
+    <li>{{ m.icon('i-truck') }}Нова пошта по Україні та за кордон</li>
+    <li>{{ m.icon('i-pen') }}Макет — у нашій дизайн-студії</li>
+  </ul>
+</div>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Доставляємо по всій Україні та за кордон. Для запуску замовлення у друк достатньо 50% передоплати.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first" id="delivery">
+  <div class="wrap">
+    {{ m.section_head('01', 'Доставка', 'Як ми доставляємо', '') }}
+    <div class="info-cards">
+      <div class="info-card reveal">{{ m.icon('i-truck', 'ic ic-lg') }}<h3>Нова пошта — на склад</h3><p>Відправляємо у будь-яке відділення Нової пошти по Україні.</p></div>
+      <div class="info-card reveal">{{ m.icon('i-pin', 'ic ic-lg') }}<h3>Нова пошта — до дверей</h3><p>Кур’єрська доставка Новою поштою за вашою адресою.</p></div>
+      <div class="info-card reveal">{{ m.icon('i-globe', 'ic ic-lg') }}<h3>Європа та Америка</h3><p>Доставляємо по всьому світу. Для клієнтів з-за кордону можемо запропонувати ексклюзивні ціни.</p></div>
+    </div>
+    <div class="note-box">
+      <h3 class="h4">Щоб оформити доставку, надішліть нам:</h3>
+      <ol class="numlist"><li>Місто та № складу Нової пошти</li><li>П.І.Б. отримувача</li><li>Номер телефону</li></ol>
+      <p>У Viber / Telegram / WhatsApp / SMS на <a href="tel:+380937711946">+38 (093) 771-19-46</a>, <a href="tel:+380500190128">+38 (050) 019-01-28</a> або на <a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>. Менеджер індивідуально прорахує вартість доставки.</p>
+      {{ m.messengers() }}
+    </div>
+  </div>
+</section>
+<section class="sec" id="pay">
+  <div class="wrap">
+    {{ m.section_head('02', 'Оплата', 'Як оплатити замовлення', 'Для того, щоб ваше замовлення було поставлено до друку, достатньо 50% передоплати.') }}
+    <div class="info-cards">
+      <div class="info-card accent reveal">{{ m.icon('i-card', 'ic ic-lg') }}<span class="badge">Найшвидше</span><h3>На карту ПриватБанку</h3><p>Найзручніший спосіб: замовлення, сплачені так, обробляються в першу чергу і мають скорочені терміни.</p></div>
+      <div class="info-card reveal">{{ m.icon('i-bank', 'ic ic-lg') }}<h3>Банківський переказ</h3><p>Оплата переказом через будь-який банк.</p></div>
+      <div class="info-card reveal">{{ m.icon('i-doc', 'ic ic-lg') }}<h3>Безготівковий з ПДВ</h3><p>Доступний усім юридичним і фізичним особам. Надаємо повний пакет документів.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

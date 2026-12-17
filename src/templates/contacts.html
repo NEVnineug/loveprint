@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Ми любимо спілкуватися з клієнтами онлайн — тому заявки з Viber і Telegram обробляються першочергово.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap contact-grid">
+    <div class="contact-main">
+      <div class="contact-block">
+        <p class="eyebrow">Телефони</p>
+        {% for ph in SITE.phones %}<a class="contact-big" href="tel:{{ ph.tel }}">{{ ph.label }}</a><p class="small muted">{{ ph.note }}</p>{% endfor %}
+      </div>
+      {{ m.messengers() }}
+      <div class="contact-block">
+        <p class="eyebrow">Email</p>
+        <a class="contact-mid" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>
+      </div>
+      <div class="contact-block">
+        <p class="eyebrow">Режим роботи</p>
+        <p class="contact-mid">Понеділок–п’ятниця, 09:00–18:00</p>
+        <p class="small muted">Субота, неділя — вихідні. У вихідні відповідаємо по можливості.</p>
+      </div>
+    </div>
+    <div class="offices">
+      {% for a in SITE.addresses %}
+      <div class="office reveal">
+        <p class="office-city">{{ a.city }}</p>
+        <p class="office-addr">{{ m.icon('i-pin') }}м. {{ a.city }}, {{ a.street }}</p>
+        <p class="small muted">Зустріч в офісі — за попереднім записом</p>
+        <a class="btn btn-ghost" href="{{ a.map }}" target="_blank" rel="noopener">Відкрити на мапі {{ m.icon('i-arrow') }}</a>
+      </div>
+      {% endfor %}
+      <div class="office office-ship">
+        <p class="office-city">Уся Україна і світ</p>
+        <p>Доставка Новою поштою на склад або до дверей, а також у країни Європи та Америки.</p>
+        <a class="link-arrow" href="{{ root }}delivery/">Доставка й оплата {{ m.icon('i-arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

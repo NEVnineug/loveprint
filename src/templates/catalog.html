@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <div class="ph-row">
+      <div>
+        <h1 class="h1">{{ h1 }}</h1>
+        <p class="ph-lead">Бірки, упаковка, етикетки, текстиль і поліграфія з вашим логотипом. Не знайшли свій виріб — виготовимо під ваш розмір і задачу.</p>
+      </div>
+      <label class="search">
+        {{ m.icon('i-search') }}
+        <span class="sr">Пошук по каталогу</span>
+        <input type="search" placeholder="Пошук: бірки, коробка, наліпки…" data-cat-search autocomplete="off">
+      </label>
+    </div>
+    <nav class="chipnav" aria-label="Розділи каталогу">
+      {% for g in groups %}<a href="#{{ g.icon }}-{{ loop.index }}">{{ g.short }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+<div class="wrap catalog">
+  {% for g in groups %}
+  <section class="cat-group" id="{{ g.icon }}-{{ loop.index }}" data-cat-group>
+    <header class="cat-group-head">
+      <h2 class="h3">{{ m.icon('c-' ~ g.icon, 'ic cat-ic') }}<a href="{{ root }}{{ g.path }}">{{ g.name }}</a></h2>
+      <p>{{ g.tagline }}</p>
+      <a class="link-arrow" href="{{ root }}{{ g.path }}">Розділ {{ m.icon('i-arrow') }}</a>
+    </header>
+    <div class="pgrid">
+      {% for c in g.cards %}<div data-cat-item data-name="{{ c.name|lower }} {{ g.name|lower }}">{{ m.product_card(c, root) }}</div>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="cat-empty" hidden data-cat-empty>Нічого не знайдено. <a href="{{ root }}order/" data-quote="">Опишіть, що потрібно</a> — ми виготовимо під ваш запит.</p>
+</div>
+{% endblock %}

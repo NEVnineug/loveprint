@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block head %}<script>(function(){var p=location.pathname,m=p.match(/^\/(loveprint|uk)\//);document.write('<base href="'+(m?m[0]:'/')+'">');})();</script>{% endblock %}
+{% block main %}
+<section class="page-hero nf">
+  <div class="wrap nf-in">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 class="h1">Цю сторінку не надрукували</h1>
+    <p class="ph-lead">Можливо, адреса змінилась після оновлення сайту. Почніть з каталогу або напишіть нам — підкажемо.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="catalog/">Перейти в каталог</a>
+      <a class="btn btn-secondary btn-lg" href="./">На головну</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block leadsec %}{% endblock %}

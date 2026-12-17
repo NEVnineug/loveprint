@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Діючі пропозиції LovePrint. Щоб скористатися акцією з промокодом — вкажіть його в коментарі до замовлення.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap">
+    <div class="promo-grid">
+      {% for p in SD.PROMOS %}
+      <article class="promo-card big reveal">
+        <span class="promo-n">0{{ loop.index }}</span>
+        <h2 class="h3">{{ p.title }}</h2>
+        <p>{{ p.text }}</p>
+        {% if p.code %}<p class="promo-code">Промокод: <button type="button" class="code" data-copy="{{ p.code }}" title="Скопіювати">{{ p.code }}</button></p>{% endif %}
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ root }}order/" data-quote="Акція: {{ p.title }}{{ ' (' ~ p.code ~ ')' if p.code }}">Скористатися</a>
+          <a class="btn btn-ghost" href="{{ root }}{{ p.href }}">Детальніше</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="sec" id="flyers">
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">Збірні тиражі</p>
+      {{ body }}
+    </article>
+    <aside class="side">{% include 'order_card.html' %}</aside>
+  </div>
+</section>
+{% endblock %}

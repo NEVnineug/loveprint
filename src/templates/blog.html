@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1 if pageno == 1 else 'Сторінка ' ~ pageno) }}
+    <h1 class="h1">{{ h1 }}{% if pageno > 1 %} <span class="muted">— сторінка {{ pageno }}</span>{% endif %}</h1>
+    <p class="ph-lead">Поради, як обрати бірки, упаковку, етикетки й поліграфію, щоб продукт виглядав дорожче і продавався краще.</p>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap">
+    <div class="post-grid">
+      {% for a in items %}
+      <a class="post-card" href="{{ root }}{{ a.path }}">
+        <span class="post-media">{{ a.img }}</span>
+        {% if a.date %}<time class="post-date" datetime="{{ a.iso }}">{{ a.date }}</time>{% endif %}
+        <span class="post-title">{{ a.name }}</span>
+        <span class="post-lead">{{ a.lead }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <nav class="pager" aria-label="Сторінки блогу">
+      {% if pageno > 1 %}<a class="btn btn-ghost" rel="prev" href="{{ root }}news/{{ '' if pageno == 2 else 'page/' ~ (pageno-1) ~ '/' }}">← Новіші</a>{% endif %}
+      <span class="pager-pages">
+      {% for i in range(1, pages + 1) %}
+        {% if i == pageno %}<span aria-current="page">{{ i }}</span>
+        {% elif i == 1 or i == pages or (i - pageno)|abs <= 2 %}<a href="{{ root }}news/{{ '' if i == 1 else 'page/' ~ i ~ '/' }}">{{ i }}</a>
+        {% elif (i - pageno)|abs == 3 %}<span class="dots">…</span>{% endif %}
+      {% endfor %}
+      </span>
+      {% if pageno < pages %}<a class="btn btn-ghost" rel="next" href="{{ root }}news/page/{{ pageno + 1 }}/">Старіші →</a>{% endif %}
+    </nav>
+  </div>
+</section>
+{% endblock %}

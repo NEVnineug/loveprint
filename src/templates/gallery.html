@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ m.breadcrumbs(crumbs, root, h1) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    <p class="ph-lead">Реальні вироби, які ми надрукували для клієнтів. Оберіть категорію, натисніть на фото, щоб збільшити.</p>
+    <div class="chipnav" role="toolbar" aria-label="Фільтр галереї" data-gal-filter>
+      <button type="button" class="is-on" data-f="*">Усі</button>
+      {% for g in groups %}<button type="button" data-f="{{ g }}">{{ g }}</button>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="sec sec-paper sec-first">
+  <div class="wrap">
+    {% for g in gals %}
+    <section class="gal-block" id="{{ g.slug }}" data-g="{{ g.group }}">
+      <h2 class="h4">{{ g.title }} <span class="muted">· {{ g.imgs|length }}</span></h2>
+      <div class="masonry">
+        {% for k in g.imgs %}<a class="lb{% if loop.index > 8 %} more{% endif %}" href="{{ root }}assets/up/{{ k.rsplit('.',1)[0] }}.webp" data-lb data-cap="{{ g.title }}">{{ img(k, g.title ~ ' — фото ' ~ loop.index, small_only=True) }}</a>{% endfor %}
+      </div>
+      {% if g.imgs|length > 8 %}<button type="button" class="btn btn-secondary btn-sm gal-more" data-gal-more>Показати всі {{ g.imgs|length }} фото</button>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
